@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Nikku!</title>
+<meta name="description" content="A little birthday surprise made for Nikku.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--ink:#6b2c4a;--rose:#c2416f;--pink:#ffc9da;--blush:#ffe8ef;--lav:#eadfff;--peach:#ffe3d1;--cream:#fffaf6;--script:'Dancing Script','Segoe Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+section{min-height:80vh;min-height:80svh;padding:56px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;position:relative;overflow:hidden}
+h1,h2{font-family:var(--script);line-height:1.2;max-width:680px}
+h1{font-size:clamp(2.2rem,10vw,4rem)}h2{font-size:clamp(1.9rem,8vw,3rem)}
+p{max-width:560px}
+button{font:700 1rem Nunito,system-ui,sans-serif;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{background:var(--rose);color:#fff;border:0;border-radius:40px;padding:15px 30px;box-shadow:0 8px 22px #c2416f55}
+#welcome{min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);background:radial-gradient(circle at 50% 40%,#fff 0,var(--blush) 30%,var(--pink) 100%)}
+#welcome.opening>*{animation:pop .7s}
+.gift{font-size:6rem;line-height:1.2;filter:drop-shadow(0 0 22px #fff);animation:float 3s ease-in-out infinite}
+#birthday{background:linear-gradient(var(--peach),var(--blush))}
+.polaroid{background:#fff;padding:10px 10px 6px;border:2px solid var(--pink);border-radius:10px;box-shadow:0 10px 25px #6b2c4a26;font-family:var(--script);font-size:1.4rem;width:100%;max-width:340px}
+.polaroid img{display:block;width:100%;height:auto;min-height:80px;border-radius:6px}
+img.missing{background:var(--blush);font:1rem sans-serif;padding:20px}
+.cake{position:relative;width:180px;height:125px;margin-top:10px}
+.tier{position:absolute;bottom:0;left:0;width:180px;height:55px;border-radius:14px;background:linear-gradient(#fff 0 30%,#f598b4 30%)}
+.tier+.tier{bottom:52px;left:30px;width:120px;height:40px;background:linear-gradient(#fff 0 35%,#c9b3f5 35%)}
+.candle{position:absolute;bottom:92px;width:8px;height:24px;background:var(--rose);border-radius:3px}
+.candle::after{content:"";position:absolute;bottom:25px;left:-2px;width:12px;height:17px;background:#ffb347;border-radius:50% 50% 45% 45%;box-shadow:0 0 14px #ffd27a;animation:flicker .6s infinite alternate}
+.balloon{position:absolute;font-size:2.6rem;top:5%;left:4%;animation:float 4s ease-in-out infinite}
+.balloon+.balloon{left:auto;right:4%;top:12%;animation-delay:-2s}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px #c2416f22}
+#gallery{background:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;width:100%;max-width:960px;align-items:start;justify-items:center;padding:6px}
+.grid button{transform:rotate(-2deg);transition:transform .3s}
+.grid button:nth-child(even){transform:rotate(2deg)}
+.grid button:hover,.grid button:focus-visible{transform:scale(1.03)}
+#letter{background:var(--lav)}
+.paper{font:600 1.35rem/36px var(--script);text-align:left;width:100%;max-width:600px;padding:36px 24px;border-radius:14px;background:repeating-linear-gradient(#fff5f8 0 35px,#f8cddb 35px 36px);box-shadow:0 14px 36px #6b2c4a30}
+.paper p{margin-bottom:36px}.paper p:last-child{margin:0;text-align:right}
+.stickers{font-size:1.6rem;text-align:center}
+#reminder{background:linear-gradient(160deg,var(--lav),var(--blush),var(--peach))}
+#final{background:linear-gradient(var(--blush),var(--pink))}
+#envelope{position:relative;width:min(300px,85vw);height:190px;margin-top:90px;border:0;background:none;animation:float 3s ease-in-out infinite;perspective:700px;filter:drop-shadow(0 12px 14px #6b2c4a33)}
+#envelope span{position:absolute;display:block}
+.back{inset:0;background:#e9799d;border-radius:10px}
+.note{left:8%;right:8%;top:12px;height:150px;background:#fff;border-radius:8px;font:700 1.6rem/70px var(--script);transition:transform .8s .6s;z-index:2}
+.front{inset:0;background:var(--pink);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:10px;z-index:3}
+.flap{inset:0 0 auto;height:60%;background:#ffadc5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:4}
+.seal{left:calc(50% - 25px);top:82px;width:50px;font-size:2.6rem;z-index:5;transition:opacity .3s}
+#envelope.open{animation:none}
+#envelope.open .flap{transform:rotateX(180deg);z-index:1}
+#envelope.open .note{transform:translateY(-85px)}
+#envelope.open .seal{opacity:0}
+#message{font-size:1.45rem;text-align:center;transform-origin:top;animation:unfold .9s}
+[hidden]{display:none!important}
+#music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;background:#fff;border:2px solid var(--pink);border-radius:40px;min-height:52px;padding:8px 18px;box-shadow:0 6px 18px #6b2c4a33}
+#music.playing i{display:inline-block;animation:pop .8s infinite}
+dialog{margin:auto;border:0;border-radius:16px;padding:12px;width:min(94vw,600px);background:#fff;color:var(--ink);text-align:center}
+dialog::backdrop{background:#3d1528dd}
+dialog img{max-width:100%;max-height:65vh;max-height:65svh}
+dialog button{min-width:52px;min-height:46px;margin:6px;border:0;border-radius:24px;background:var(--blush)}
+.fx{position:fixed;top:0;pointer-events:none;z-index:9;animation:fall linear forwards}
+.drift{position:absolute;bottom:-30px;pointer-events:none;opacity:.6;animation:rise linear infinite}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.8s}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes pop{50%{scale:1.08}}
+@keyframes flicker{to{scale:.85 1.1}}
+@keyframes rise{to{transform:translateY(-105vh) rotate(30deg)}}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(105vh) rotate(540deg)}}
+@keyframes unfold{from{transform:scaleY(.1);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.task{display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1}
+.candle.out::after{display:none}
+#catch{font-size:2.2rem;background:#fff;border:2px solid var(--pink);border-radius:50%;width:64px;height:64px;transition:translate .35s}
+</style>
+</head>
+<body>
+<main>
+<section id="welcome">
+  <div class="gift" aria-hidden="true">🎁</div>
+  <h1>Hey Nikku! Someone made something just for you 💗</h1>
+  <p>A little surprise, made with love, just to make your day a little more special.</p>
+  <button class="btn" id="openBtn" type="button">Open Your Surprise 💌</button>
+</section>
+
+<section id="birthday">
+  <span class="balloon" aria-hidden="true">🎈</span><span class="balloon" aria-hidden="true">🎈</span>
+  <h2>Happy Birthday, Harleen! 🎂</h2>
+  <p>To our beautiful Nikku, may your day be filled with smiles, laughter, and everything your heart wishes for.</p>
+  <figure class="polaroid reveal"><img src="images/photo1.jpg" alt="Portrait of Harleen"><figcaption>Birthday girl 🎀</figcaption></figure>
+  <div class="cake" role="img" aria-label="Birthday cake with lit candles"><span class="tier"></span><span class="tier"></span><span class="candle" style="left:58px"></span><span class="candle" style="left:86px"></span><span class="candle" style="left:114px"></span></div>
+  <div class="card reveal">🌸 Wishing you the sweetest year yet, with cake, joy and lots of reasons to smile. 🌸</div>
+</section>
+
+<section id="gallery">
+  <h2>A Little Collection of You 📸</h2>
+  <p>Some pictures, some smiles, and a little reminder of how special you are.</p>
+  <p>Keep smiling, Nikku! 🌸 Tap a photo to see it bigger.</p>
+  <div class="grid" id="grid"></div>
+  <p>Your smile deserves its own little gallery. 🦋</p>
+</section>
+
+<section id="letter">
+  <h2>A Little Something From My Heart...</h2>
+  <article class="paper reveal">
+    <div class="stickers" aria-hidden="true">🌷 💗 🎀 💗 🌷</div>
+    <p>Dear Nikku,</p>
+    <p>First of all, happiest birthday to you! ❤️</p>
+    <p>I just wanted to make something a little different for your special day.</p>
+    <p>Even though we're far away, I hope you know that distance doesn't change how special someone can be.</p>
+    <p>I genuinely wish that your life is always filled with happiness, beautiful moments, endless smiles, and all the success you deserve.</p>
+    <p>Never stop being the person you are. Keep smiling, keep shining, and never let anything take away that beautiful happiness of yours.</p>
+    <p>Thank you for being such a lovely friend.</p>
+    <p>I hope this little surprise brings a smile to your face, because you truly deserve all the happiness in the world.</p>
+    <p>Once again, happiest birthday, Harleen!</p>
+    <p>Stay blessed, stay happy, and keep smiling.</p>
+    <p>With lots of wishes and warm hugs,<br>Your friend ❤️</p>
+  </article>
+</section>
+
+<section id="reminder">
+  <div aria-hidden="true">🦋 ✨ 💗 ✨ 🦋</div>
+  <h2 class="reveal">Some people make life a little brighter just by being in it.</h2>
+  <h2 class="reveal">And you're definitely one of those people, Nikku. 💗</h2>
+  <p class="reveal">Never forget how special you are. Keep smiling, keep shining, and always stay the beautiful person you are.</p>
+</section>
+
+<section id="final">
+  <h2>Before You Go... One Last Little Surprise</h2>
+  <p>There's one more little message waiting for you. Tap the envelope 💗</p>
+  <button type="button" id="envelope" aria-label="Open the final birthday message">
+    <span class="back"></span><span class="note">For Nikku ✨</span><span class="front"></span><span class="flap"></span><span class="seal">💗</span>
+  </button>
+  <article class="paper" id="message" tabindex="-1" hidden>
+    <p>Dear Nikku,</p>
+    <p>I hope this little corner of the internet made your birthday a little more special.</p>
+    <p>No matter how far apart we are, I hope you always remember that you are appreciated and deserve every bit of happiness.</p>
+    <p>Keep smiling, beautiful soul.</p>
+    <p>Happy Birthday once again! ❤️</p>
+    <p>Lots of love and best wishes!</p>
+  </article>
+</section>
+</main>
+
+<button type="button" id="music" aria-pressed="false"><i aria-hidden="true">🎵</i> <span aria-live="polite">Play music</span></button>
+<audio id="song" src="music/birthday-song.mp3" loop preload="metadata"></audio>
+
+<dialog id="box" aria-label="Photo viewer">
+  <img id="big" alt="">
+  <p id="cap"></p>
+  <button type="button" id="prev" aria-label="Previous photo">‹</button>
+  <button type="button" id="close">Close</button>
+  <button type="button" id="next" aria-label="Next photo">›</button>
+</dialog>
+
+<script>
+// Edit your photo captions here
+const captions=["That lovely face","Your beautiful smile","A sweet casual moment","A special look","A candid memory","A favorite memory","Another favorite","One to keep"];
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand=(a,b)=>a+Math.random()*(b-a);
+
+function watch(img){
+  const fail=()=>{img.classList.add('missing');img.alt='Photo not found: '+img.getAttribute('src')};
+  img.addEventListener('error',fail);
+  if(img.complete&&img.getAttribute('src')&&!img.naturalWidth)fail();
+}
+document.querySelectorAll('.polaroid img').forEach(watch);
+
+let current=0,opener;
+function show(i){
+  current=(i+8)%8;
+  $('big').src=`images/photo${current+1}.jpg`;
+  $('big').alt=`Harleen: ${captions[current]}`;
+  $('cap').textContent=captions[current];
+}
+captions.forEach((text,i)=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='polaroid';
+  b.innerHTML=`<img src="images/photo${i+1}.jpg" alt="Harleen: ${text}" loading="lazy"><span>${text}</span>`;
+  b.onclick=()=>{opener=b;show(i);$('box').showModal()};
+  $('grid').append(b);watch(b.firstChild);
+});
+$('prev').onclick=()=>show(current-1);
+$('next').onclick=()=>show(current+1);
+$('close').onclick=()=>$('box').close();
+$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+$('box').onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)};
+$('box').onclose=()=>opener.focus();
+
+function party(n,icons){
+  if(calm)return;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    s.className='fx';s.textContent=icons[i%icons.length];s.setAttribute('aria-hidden','true');
+    s.style.cssText=`left:${rand(0,92)}vw;color:hsl(${rand(320,360)} 80% 65%);font-size:${rand(14,28)}px;animation-duration:${rand(2.5,4.5)}s;animation-delay:${rand(0,1)}s;opacity:.9`;
+    s.style.top='-40px';
+    s.onanimationend=()=>s.remove();
+    document.body.append(s);
+  }
+}
+
+$('openBtn').onclick=()=>{
+  $('openBtn').disabled=true;
+  $('welcome').classList.add('opening');
+  setTimeout(()=>{
+    $('birthday').scrollIntoView();
+    party(30,['■','●','💗','✨']);
+    $('welcome').classList.remove('opening');
+    $('openBtn').disabled=false;
+  },calm?0:700);
+};
+
+$('envelope').onclick=()=>{
+  const env=$('envelope');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  env.setAttribute('aria-disabled','true');
+  env.setAttribute('aria-label','Final birthday message is open');
+  setTimeout(()=>{
+    $('message').hidden=false;
+    $('message').focus({preventScroll:true});
+    $('message').scrollIntoView({block:'nearest'});
+    party(50,['💗','🦋','■','✨','●']);
+  },calm?0:1500);
+};
+
+const song=$('song'),music=$('music'),label=music.querySelector('span');
+let broken=false;
+function state(text,playing){
+  label.textContent=text;
+  music.classList.toggle('playing',playing);
+  music.setAttribute('aria-pressed',playing);
+}
+function unavailable(){broken=true;state('Music unavailable',false)}
+song.addEventListener('error',unavailable);
+if(song.error)unavailable();
+song.onplaying=()=>state('Pause music',true);
+song.onpause=()=>{if(!broken)state('Play music',false)};
+music.onclick=()=>{
+  if(broken)return;
+  if(song.paused)song.play().catch(()=>{if(!broken)state('Tap again to play',false)});
+  else song.pause();
+};
+
+if(!calm){
+  document.querySelectorAll('#welcome,#reminder,#final').forEach(sec=>{
+    ['💗','🦋','✨','🌸','💕','✨','🦋'].forEach((icon,i)=>{
+      const s=document.createElement('span');
+      s.className='drift';s.textContent=icon;s.setAttribute('aria-hidden','true');
+      s.style.cssText=`left:${i*14+rand(0,6)}%;animation-duration:${rand(9,16)}s;animation-delay:-${rand(0,12)}s`;
+      sec.append(s);
+    });
+  });
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(list=>list.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+    }),{threshold:.05});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }
+}
+
+// Locked sections: each task opens the next one
+['birthday','gallery','letter','reminder','final'].forEach(id=>$(id).hidden=true);
+$('openBtn').addEventListener('click',()=>$('birthday').hidden=false);
+
+function task(sectionId,hint,label,nextId,onTap){
+  const box=document.createElement('div');
+  box.className='task';
+  box.innerHTML=`<p aria-live="polite">${hint}</p><button type="button" class="btn">${label}</button>`;
+  $(sectionId).append(box);
+  const text=box.firstChild,btn=box.lastChild;
+  let done=false;
+  const finish=(message,nextLabel)=>{
+    if(done)return;
+    done=true;
+    $(nextId).hidden=false;
+    text.textContent=message;
+    btn.textContent=nextLabel;
+    btn.hidden=false;
+    btn.onclick=()=>$(nextId).scrollIntoView();
+    party(20,['💗','✨','🌸']);
+  };
+  btn.onclick=()=>onTap&&onTap(finish,text,btn);
+  return {finish,text,btn};
+}
+
+const candles=[...document.querySelectorAll('.candle')];
+let blown=0;
+task('birthday','Make a wish, then blow out all three candles 🕯️','Blow 🌬️','gallery',finish=>{
+  candles[blown++].classList.add('out');
+  if(blown===candles.length)finish('Your wish is on its way ✨','See your photos 📸');
+});
+
+const photos=task('gallery','Open 3 different photos to unlock your letter 💌 (0/3)','','letter');
+photos.btn.hidden=true;
+const seen=new Set(),baseShow=show;
+show=i=>{
+  baseShow(i);
+  seen.add(current);
+  if(seen.size<3)photos.text.textContent=`Open 3 different photos to unlock your letter 💌 (${seen.size}/3)`;
+  else photos.finish('Your letter is unlocked 💌','Read my letter 💗');
+};
+
+task('letter','Finished reading? Send a little hug back.','Send a hug 🤗','reminder',
+  finish=>finish('Hug received 🤗','One more thing 🦋'));
+
+let caught=0;
+const game=task('reminder','Catch the butterfly 5 times to find your last surprise (0/5)','🦋','final',(finish,text,btn)=>{
+  caught++;
+  if(caught<5){
+    text.textContent=`Catch the butterfly 5 times to find your last surprise (${caught}/5)`;
+    btn.style.translate=`${rand(-100,100)}px ${rand(-25,25)}px`;
+  }else{
+    btn.id='';btn.className='btn';btn.style.translate='';
+    finish('You caught it! 🎉','Open the last surprise 💌');
+  }
+});
+game.btn.id='catch';game.btn.className='';game.btn.setAttribute('aria-label','Catch the butterfly');
+</script>
+</body>
+</html>
